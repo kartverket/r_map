@@ -65,7 +65,20 @@ export const parseGmlFeatureInfo = (data) => {
   } else if (parsedGml.FeatureCollection) {
     returnValue = parsedGml.FeatureCollection.featureMember
   }
-  return [returnValue]
+  // Transform the object to a more readable format, the same type as the plain text
+  let r_layer = {}
+  for (let layer in returnValue) {
+    console.log(layer, returnValue[layer]);
+    let layername = layer.split('_layer')[0]
+    let feature = {}
+    for (let feaute in returnValue[layer]) {
+      let featurename = feaute.split('_')[0]
+      let value = returnValue[layer][feaute]
+      feature[featurename] = value
+    }
+    r_layer[layername] = [feature]
+  }
+  return [r_layer]
 }
 const mergeArrayToObject = (array_1, array_2) => {
   let obj = {}
@@ -78,7 +91,9 @@ const arrayToObject = (array) =>
   array.reduce((obj, item) => {
     if (typeof item === 'string' && item.length > 0) {
       let [key, value] = item.trim().split(' :')
-      obj[key] = value.replace(/'/g, '').trim()
+      if (value !== undefined) {
+        obj[key] = value.replace(/'/g, '').trim()
+      }
     } else {
       if (item.objid) {
         obj[item.objid] = item
@@ -101,14 +116,17 @@ export const parsePlainFeatureInfo = (data) => {
       let r_layer = {}
       let subf = layer.split(/(Layer[^\r\n]*)/)
       subf.shift()
-      let layerName = subf.splice(0, 1)[0].split('Layer ')[1].replace(/'/g, '')
-      r_layer[layerName] = subf.map((f) => {
+      let layerName = '';
+      if (subf && subf.length > 0) {
+        layerName = subf.splice(0, 1)[0].split('Layer ')[1].replace(/'/g, '');
+      }
+        r_layer[layerName] = subf.map((f) => {
         let feature = f.split(/(Feature[^\r\n]*)/)
         feature.shift()
         let feature1 = feature.splice(0, 1)[0].split('Feature ')[1].replace(/:/g, '').trim()
         if (Array.isArray(feature) && (feature[0].length > 1)) {
           feature = feature.map((item) => {
-            item = item.trim().replace(/=/g, ':').split('\n')
+            item = item.trim().replace(/=(?=\s)/g, ':').split('\n');
             return arrayToObject(item)
           })
           return arrayToObject(feature)

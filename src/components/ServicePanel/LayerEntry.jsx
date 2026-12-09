@@ -55,7 +55,7 @@ const LayerEntry = props => {
       setLayer(currentLayer)
 
       window.olMap.getLayers().forEach(function (maplayer) {
-        if (maplayer.get('name') === (currentNode.Name || currentNode.Title)) {
+        if (maplayer.get('name') === (currentNode.Name + '_' + props.meta.uuid || currentNode.Title + '_' + props.meta.uuid)) {
           isNewLayer = false
           maplayer.getVisible() ? maplayer.setVisible(false) : maplayer.setVisible(true)
           setChecked(maplayer.getVisible())
@@ -70,9 +70,9 @@ const LayerEntry = props => {
             const viewResolution = (window.olMap.getView().getResolution())
             const formats = currentLayer.getProperties().getFeatureInfoFormats
             let indexFormat = 0
-            if (formats.indexOf('text/plain') > 0) { indexFormat = formats.indexOf('text/plain') }
+            if (formats.indexOf('application/vnd.ogc.gml') > 0) { indexFormat = formats.indexOf('application/vnd.ogc.gml') }
             else if (formats.indexOf('text/xml') > 0) { indexFormat = formats.indexOf('text/xml') }
-            else if (formats.indexOf('application/vnd.ogc.gml') > 0) { indexFormat = formats.indexOf('application/vnd.ogc.gml') }
+            else if (formats.indexOf('text/plain') > 0) { indexFormat = formats.indexOf('text/plain') }
             else if (formats.indexOf('application/json') > 0) { indexFormat = formats.indexOf('application/json') }
             else if (formats.indexOf('text/html') === 0) { indexFormat = 1 }
 
@@ -151,8 +151,10 @@ const LayerEntry = props => {
       }
     })
     if (legends.length === 0) {
-      Layerstyle.forEach(style  => {
-        legends.push(style.LegendURL[0].OnlineResource)
+      Layerstyle.forEach(style => {
+        if (style.LegendURL && style.LegendURL.length > 0 ) {
+          legends.push(style.LegendURL[0].OnlineResource)
+        }
       })
     }
     return legends

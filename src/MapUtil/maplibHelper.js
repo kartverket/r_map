@@ -33,8 +33,8 @@ export let mapConfig = {
   tokenHost: 'https://www.norgeskart.no/ws/gkt.py',
   projectName: 'norgeskart',
   basemap: {
-    url: 'https://cache.kartverket.no/europa_forenklet/v1/wmts/1.0.0/',
-    layers: 'europa_forenklet',
+    url: 'https://cache.kartverket.no/v1/service?',
+    layers: 'europaForenklet',
     format: 'image/png',
     matrixprefix: false,
     matrixSet: "utm33n",
@@ -43,14 +43,14 @@ export let mapConfig = {
     type: 'map',
     gatekeeper: 'true',
     name: 'Landkart',
-    url: 'https://cache.kartverket.no/norgeskart_bakgrunn/v1/wmts/1.0.0/|https://cache.kartverket.no/norgeskart_bakgrunn/v1/wmts/1.0.0/',
+    url: 'https://cache.kartverket.no/v1/service|https://cache.kartverket.no/v1/service',
     params: {
-      layers: 'norgeskart_bakgrunn',
+      layers: 'topo',
       format: 'image/png'
     },
     matrixprefix: "false",
     matrixset: "utm33n",
-    guid: '0.norgeskart_bakgrunn',
+    guid: '0.topo',
     options: {
       isbaselayer: 'true',
       singletile: 'false',
@@ -61,14 +61,14 @@ export let mapConfig = {
     type: 'map',
     gatekeeper: 'true',
     name: 'Gråtone',
-    url: 'https://cache.kartverket.no/norges_grunnkart_graatone/v1/wmts/1.0.0/|https://cache.kartverket.no/norges_grunnkart_graatone/v1/wmts/1.0.0/',
+    url: 'https://cache.kartverket.no/v1/service/|https://cache.kartverket.no/v1/service/',
     params: {
-      layers: 'norges_grunnkart_graatone',
+      layers: 'topograatone',
       format: 'image/png'
     },
     matrixprefix: "false",
     matrixset: "utm33n",
-    guid: '0.norges_grunnkart_graatone',
+    guid: '0.topograatone',
     options: {
       isbaselayer: 'true',
       singletile: 'false',
@@ -77,42 +77,8 @@ export let mapConfig = {
   }, {
     type: 'map',
     gatekeeper: 'true',
-    name: 'Enkel',
-    url: 'https://cache.kartverket.no/norges_grunnkart/v1/wmts/1.0.0/|https://cache.kartverket.no/norges_grunnkart/v1/wmts/1.0.0/',
-    params: {
-      layers: 'norges_grunnkart',
-      format: 'image/png'
-    },
-    matrixprefix: "false",
-    matrixset: "utm33n",
-    guid: '0.norges_grunnkart',
-    options: {
-      isbaselayer: 'true',
-      singletile: 'false',
-      visibility: 'false'
-    }
-  }, {
-    type: 'map',
-    gatekeeper: 'true',
-    name: 'Terreng',
-    url: 'https://cache.kartverket.no/terreng_norgeskart/v1/wmts/1.0.0/|https://cache.kartverket.no/terreng_norgeskart/v1/wmts/1.0.0/',
-    params: {
-      layers: 'terreng_norgeskart',
-      format: 'image/png'
-    },
-    matrixprefix: "false",
-    matrixset: "utm33n",
-    guid: '0.terreng_norgeskart',
-    options: {
-      isbaselayer: 'true',
-      singletile: 'false',
-      visibility: 'false'
-    }
-  }, {
-    type: 'map',
-    gatekeeper: 'true',
     name: 'Sjøkart',
-    url: 'https://cache.kartverket.no/sjokartraster/v1/wmts/1.0.0/|https://cache.kartverket.no/sjokartraster/v1/wmts/1.0.0/',
+    url: 'https://cache.kartverket.no/v1/service?|https://cache.kartverket.no/v1/service?',
     params: {
       layers: 'sjokartraster',
       format: 'image/png'
